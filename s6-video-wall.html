@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JADO S6 · Video wall preview</title>
+<style>
+@font-face{font-family:SG;src:url(space-grotesk-latin-var.woff2)}@font-face{font-family:IN;src:url(inter-latin-var.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:IN,-apple-system,"PingFang SC",sans-serif;background:#fff;color:#111}
+.bar{position:sticky;top:0;z-index:50;background:#111;color:#fff;padding:12px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:600 14px -apple-system,"PingFang SC",sans-serif}
+.bar a{color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;background:#2a2a2e}.bar a:hover{background:#ffcf33;color:#111}
+.note{max-width:1280px;margin:0 auto;padding:18px 20px 0;color:#666;font:14px/1.7 -apple-system,"PingFang SC",sans-serif}
+.sec{padding:90px 0}.dark{background:#0b0c0e;color:#fff}.c{max-width:1280px;margin:0 auto;padding:0 20px}
+.k{font:600 12px IN;letter-spacing:.16em;text-transform:uppercase;color:#7aa2ff}.h{font-family:SG;font-weight:700;letter-spacing:-.015em;line-height:1.05}
+.tagA{display:inline-block;background:#ffcf33;color:#111;font:600 13px -apple-system,"PingFang SC",sans-serif;padding:5px 10px;border-radius:6px;margin-bottom:14px}
+/* tile */
+.t{position:relative;border-radius:12px;overflow:hidden;background:#000;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,filter .45s;will-change:transform}
+.t video{display:block;width:100%;height:100%;object-fit:cover}
+.t .lb{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;font:600 12px IN;padding:5px 10px;border-radius:999px}
+/* A grid */
+.ga{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.ga .t{aspect-ratio:16/9}
+.ga:hover .t{filter:brightness(.55)} .ga .t:hover{transform:scale(1.32);z-index:5;filter:none;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.ga .t:nth-child(4n+1):hover{transform-origin:left center}.ga .t:nth-child(4n):hover{transform-origin:right center}
+.t.tap{transform:scale(1.25);z-index:5;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+/* B bento */
+.gb{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px}
+.gb .big{grid-column:span 2;grid-row:span 2}
+.gb:hover .t{filter:brightness(.55)} .gb .t:hover{transform:scale(1.18);z-index:5;filter:none;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+/* C marquee */
+.mq{overflow:hidden;padding:30px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.row{display:flex;gap:16px;width:max-content;animation:scroll 60s linear infinite}.row.rev{animation-direction:reverse;margin-top:16px}
+.mq:hover .row{animation-play-state:paused}
+.row .t{width:380px;aspect-ratio:16/9;flex:none}.mq:hover .t{filter:brightness(.55)}.row .t:hover{transform:scale(1.35);z-index:5;filter:none;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* reviews */
+.rv{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}.yt{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}.yt .pb{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;background:rgba(255,255,255,.95)}.yt .pb:after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid #111;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{margin-top:12px}.cap b{font:700 18px SG;display:block}.cap span{color:#888;font-size:14px}
+@media(max-width:800px){.ga,.gb{grid-template-columns:repeat(2,1fr)}.gb .big{grid-column:span 2}.rv{grid-template-columns:1fr}.row .t{width:260px}}
+</style></head><body>
+<div class="bar">S6 页面视频区演示 ·
+<a href="#A">方案 A 四列网格</a><a href="#B">方案 B 一大七小</a><a href="#C">方案 C 双排滚动</a><a href="#R">网红测评</a></div>
+<div class="note">所有视频都是你们上传到 Shopify 的测试片，静音自动循环播放。把鼠标移到任意一个视频上，它会放大，其余视频变暗。手机上没有悬停，改为点一下放大。</div>
+<section id="A" class="sec dark"><div class="c"><span class="tagA">方案 A · 四列网格</span><div class="k">Tested to the extreme</div><div class="h" style="font-size:52px;margin:12px 0 40px">8 tests. Zero compromises.</div><div class="ga" id="ga"></div></div></section>
+<section id="B" class="sec dark" style="border-top:1px solid #222"><div class="c"><span class="tagA">方案 B · 一大七小（最长的触控测试做主视频）</span><div class="k">Tested to the extreme</div><div class="h" style="font-size:52px;margin:12px 0 40px">8 tests. Zero compromises.</div><div class="gb" id="gb"></div></div></section>
+<section id="C" class="sec dark" style="border-top:1px solid #222"><div class="c"><span class="tagA">方案 C · 双排无限滚动（鼠标移上去暂停并放大）</span><div class="k">Tested to the extreme</div><div class="h" style="font-size:52px;margin:12px 0 10px">8 tests. Zero compromises.</div></div><div class="mq"><div class="row" id="r1"></div><div class="row rev" id="r2"></div></div></section>
+<section id="R" class="sec"><div class="c"><span class="tagA">网红测评 · 2 个 YouTube 视频（点击在页面内播放）</span><div class="k" style="color:#123380">Reviewed by riders</div><div class="h" style="font-size:52px;margin:12px 0 40px">Ridden and reviewed.</div>
+<div class="rv"><div><div class="yt" data-id="KyTVshvzmq4"><img src="https://i.ytimg.com/vi/KyTVshvzmq4/maxresdefault.jpg"><span class="pb"></span></div><div class="cap"><b>Recensione Jado S6 — full review</b><span>Gravel and Road · Italy · 12:03</span></div></div>
+<div><div class="yt" data-id="P7_CnyFfqEc"><img src="https://i.ytimg.com/vi/P7_CnyFfqEc/maxresdefault.jpg"><span class="pb"></span></div><div class="cap"><b>Unboxing Jado S6</b><span>Gravel and Road · Italy · 10:23</span></div></div></div></div></section>
+<script>
+const V=[['553d461049184639bc18cd019ea989a1','103700772','Touch response'],['e095edcd7540451b813f7eb72e43a617','103700771','Extreme cold'],['32fb96981981444f93bf540e4af17d00','103700775','Extreme heat'],['b4965c4ba28744058bc5d6cdc7b32251','103700777','Blind-spot detection'],['d4ad7f2cbbd04622b35fe5b5aa4d9bb1','103700774','Waterproof'],['08ab170420034bdb8714db0e31ee061e','103700778','Vibration'],['209c8f49afbf46d981fc03618b60ca74','103700776','Touch in the rain'],['47f8333eda494998a6714e8488a5de1a','103700773','Scratch resistance']];
+const src=(id,n)=>`https://cdn.shopify.com/videos/c/vp/${id}/${id}.SD-480p-1.5Mbps-${n}.mp4`;
+const tile=(v,cls='')=>`<div class="t ${cls}"><video muted loop playsinline autoplay preload="metadata" src="${src(v[0],v[1])}"></video><span class="lb">${v[2]}</span></div>`;
+ga.innerHTML=V.map(v=>tile(v)).join('');
+gb.innerHTML=tile(V[0],'big')+V.slice(1).map(v=>tile(v)).join('');
+const h=V.slice(0,4).map(v=>tile(v)).join(''),h2=V.slice(4).map(v=>tile(v)).join('');r1.innerHTML=h+h;r2.innerHTML=h2+h2;
+document.querySelectorAll('.yt').forEach(y=>y.onclick=()=>{y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`});
+document.querySelectorAll('.t').forEach(t=>t.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches)t.classList.toggle('tap')}));
+</script></body></html>
